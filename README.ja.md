@@ -1,6 +1,6 @@
 # Kryptos K4 Negative Map（負の地図）
 
-[English README](README.md) · **インタラクティブ地図（GitHub Pages）:** `https://smb-chan.github.io/kryptos-k4-negative-map/` *（公開後）*
+[English README](README.md) · **インタラクティブ地図（GitHub Pages）:** https://smb-chan.github.io/kryptos-k4-negative-map/
 
 **Kryptos K4** に対して、**公開済みの既知24文字のみ**を条件に「どこまで厳密に検証し、閉じたか／どこがまだ開いているか」を反証可能な形で公開する**負の地図（Negative Map）**です。
 

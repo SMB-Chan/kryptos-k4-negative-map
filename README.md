@@ -1,6 +1,6 @@
 # Kryptos K4 Negative Map
 
-[日本語版 README](README.ja.md) · **Interactive Map (GitHub Pages):** `https://smb-chan.github.io/kryptos-k4-negative-map/` *(once published)*
+[日本語版 README](README.ja.md) · **Interactive Map (GitHub Pages):** https://smb-chan.github.io/kryptos-k4-negative-map/
 
 An open, falsifiable **negative map** of cipher spaces rigorously tested against **Kryptos K4** — using **only the 24 publicly confirmed crib letters**:
 
