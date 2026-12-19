@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kryptos K4 Negative Map</title>
+  <meta name="description" content="A verified negative map of tested, ruled-out, and still-open cipher spaces for Kryptos K4 — built with planted controls, shuffled-ciphertext controls, and independent cross-checks." />
+  <style>
+    :root {
+      --bg: #0c1114;
+      --surface: #131b20;
+      --surface-2: #18232a;
+      --border: #26353f;
+      --text: #e7eef2;
+      --muted: #93a7b4;
+      --copper: #d18b5f;
+      --copper-dim: rgba(209, 139, 95, 0.16);
+      --z1: #1f6f5f;
+      --z1-bg: rgba(31, 111, 95, 0.24);
+      --z1-border: #38a08a;
+      --z2: #2b5f87;
+      --z2-bg: rgba(43, 95, 135, 0.24);
+      --z2-border: #5a9cd0;
+      --open: #8c5a2b;
+      --open-bg: rgba(209, 139, 95, 0.14);
+      --open-border: #d18b5f;
+      --z3-bg: rgba(116, 128, 138, 0.2);
+      --z3-border: #768896;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 80% 0%, #15252d 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--copper); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(12, 17, 20, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 60px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .brand-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      font-family: var(--mono);
+      font-size: 11px;
+      border-radius: 4px;
+      background: var(--copper-dim);
+      color: var(--copper);
+      border: 1px solid rgba(209, 139, 95, 0.4);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-toggle button.active {
+      background: var(--copper);
+      color: #0c1114;
+    }
+    .btn-link {
+      font-size: 13px;
+      color: var(--text);
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+    .btn-link:hover { border-color: var(--copper); text-decoration: none; }
+
+    .hero { padding: 54px 0 36px; }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--copper);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(28px, 4.4vw, 44px);
+      line-height: 1.15;
+      margin: 0 0 16px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      max-width: 780px;
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 0 26px;
+    }
+    .ct-box {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      overflow-x: auto;
+      white-space: nowrap;
+      color: #c9d8e1;
+      margin-bottom: 24px;
+    }
+    .crib { color: var(--copper); font-weight: 700; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .stat-val {
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .stat-lbl {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    section { padding: 34px 0; border-top: 1px solid rgba(38, 53, 63, 0.7); }
+    h2 {
+      font-size: 22px;
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+    }
+    .section-desc { color: var(--muted); margin: 0 0 20px; font-size: 14.5px; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .dot-z1 { background: var(--z1-bg); border: 1px solid var(--z1-border); }
+    .dot-z2 { background: var(--z2-bg); border: 1px solid var(--z2-border); }
+    .dot-open { background: var(--open-bg); border: 1px solid var(--open-border); }
+    .dot-z3 { background: var(--z3-bg); border: 1px solid var(--z3-border); }
+
+    .matrix {
+      display: grid;
+      gap: 12px;
+    }
+    .matrix-row {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 12px;
+      align-items: stretch;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .matrix-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      padding: 0 6px;
+    }
+    .matrix-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cell {
+      flex: 1 1 140px;
+      border-radius: 7px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      text-align: left;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .cell:hover, .cell.selected { transform: translateY(-1px); border-color: #fff; }
+    .cell.zone1 { background: var(--z1-bg); border-color: var(--z1-border); }
+    .cell.zone2 { background: var(--z2-bg); border-color: var(--z2-border); }
+    .cell.open { background: var(--open-bg); border-color: var(--open-border); }
+    .cell.zone3 { background: var(--z3-bg); border-color: var(--z3-border); }
+    .cell-p { font-family: var(--mono); font-size: 13px; font-weight: 700; }
+    .cell-meta { font-size: 11.5px; color: #cbd7df; margin-top: 2px; }
+
+    .detail-banner {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--copper);
+      font-size: 14px;
+    }
+    .detail-banner strong { font-family: var(--mono); color: var(--copper); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--copper);
+      border-color: var(--copper);
+      color: #0c1114;
+      font-weight: 600;
+    }
+    .search {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      min-width: 240px;
+    }
+    .search:focus { outline: none; border-color: var(--copper); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 820px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(38, 53, 63, 0.7);
+      vertical-align: top;
+    }
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: rgba(24, 35, 42, 0.85);
+    }
+    tr:last-child td { border-bottom: 0; }
+    .id-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--copper);
+      white-space: nowrap;
+      font-weight: 700;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-family: var(--mono);
+    }
+    .pill-closed-1 { background: var(--z1-bg); border: 1px solid var(--z1-border); color: #9de5d5; }
+    .pill-closed-2 { background: var(--z2-bg); border: 1px solid var(--z2-border); color: #a7d5f7; }
+    .pill-open { background: var(--open-bg); border: 1px solid var(--open-border); color: #f4c39f; }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 15.5px; }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 46px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .matrix-row { grid-template-columns: 1fr; }
+      .search { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span>Kryptos K4 Negative Map</span>
+        <span class="brand-badge">UNSOLVED</span>
+      </div>
+      <div class="nav-actions">
+        <a class="btn-link" href="data/negative_map.json">JSON</a>
+        <a class="btn-link" href="data/negative_map.csv">CSV</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button id="btn-en" class="active" type="button">EN</button>
+          <button id="btn-ja" type="button">JP</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div class="eyebrow" id="t-eyebrow">Empirical Negative Map · Updated 2026-12-19</div>
+      <h1 id="t-title">What we have rigorously ruled out on Kryptos K4 — and what remains open.</h1>
+      <p class="lead" id="t-lead">
+        Instead of speculating on unverified plaintexts, we maintain a falsifiable map of cipher spaces tested against the 24 publicly confirmed crib letters only. Every closed region is backed by planted-control recovery, shuffled-ciphertext controls (for Zone 2), and independent cross-checks.
+      </p>
+      <div class="ct-box" aria-label="K4 Ciphertext">
+        OBKRUOXOGHULBSOLIFBBW<span class="crib" title="21-33: EASTNORTHEAST">FLRVQQPRNGKSS</span>OTWTQSJQSSEKZZWATJKLUDIAWINFB<span class="crib" title="63-73: BERLINCLOCK">NYPVTTMZFPK</span>WGDKZXTJCDIGKUHUAUEKCAR
+      </div>
+      <div class="stats" id="stats-grid"></div>
+    </div>
+
+    <section>
+      <h2 id="t-matrix-h">Double Columnar Transposition × Period Matrix</h2>
+      <p class="section-desc" id="t-matrix-desc"></p>
+      <div class="legend">
+        <span class="legend-item"><span class="dot dot-z1"></span><span id="l-z1">Zone 1 — Closed by cribs alone (E ≪ 1)</span></span>
+        <span class="legend-item"><span class="dot dot-z2"></span><span id="l-z2">Zone 2 — Closed via English trigram gate</span></span>
+        <span class="legend-item"><span class="dot dot-open"></span><span id="l-open">Open — Unchecked / seeking ideas</span></span>
+        <span class="legend-item"><span class="dot dot-z3"></span><span id="l-z3">Zone 3 — Underdetermined</span></span>
+      </div>
+      <div class="matrix" id="matrix"></div>
+      <div class="detail-banner" id="matrix-detail"></div>
+    </section>
+
+    <section>
+      <h2 id="t-ledger-h">Search Ledger &amp; Open Frontiers</h2>
+      <p class="section-desc" id="t-ledger-desc"></p>
+      <div class="controls">
+        <div class="chips" id="filter-chips"></div>
+        <input class="search" id="search-input" type="search" placeholder="Search family, scope, phase…" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th id="th-id">Phase / ID</th>
+              <th id="th-family">Cipher Family</th>
+              <th id="th-scope">Tested Scope</th>
+              <th id="th-status">Zone / Status</th>
+              <th id="th-evidence">Evidence &amp; Controls</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="t-method-h">Verification Standard</h2>
+      <p class="section-desc" id="t-method-desc"></p>
+      <div class="cards-3" id="method-cards"></div>
+    </section>
+
+    <section>
+      <h2 id="t-help-h">Call for Leads</h2>
+      <p class="section-desc" id="t-help-desc"></p>
+      <div class="cards-3" id="help-cards"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span id="t-footer-left">Kryptos K4 Negative Map · Open negative-results archive (MIT License).</span>
+      <span id="t-footer-right">Using only publicly confirmed cribs: EASTNORTHEAST (21–33) &amp; BERLINCLOCK (63–73).</span>
+    </div>
+  </footer>
+
+  <script>
+    const DATA = {
+      matrix: {
+        desc_en: "Double columnar transposition (4 directions: FF/FI/IF/II × 3 placements: in/mid/out) × fixed STD/KA tableaux (Vigenère/Beaufort, 8 modes), 97-char K4. Click any cell for details.",
+        desc_ja: "二重列転置（4方向：FF/FI/IF/II × 3配置：in/mid/out）× 固定 STD/KA 表（Vigenère/Beaufort の8方式）、97字 K4。各マスをクリックすると詳細が表示されます。",
+        rows: [
+          {
+            label_en: "Both widths 2–8 (all orders)",
+            label_ja: "両段 幅2–8（全列順）",
+            periods: [
+              { range: "p = 1–20", zone: "zone1", status_en: "Closed · P188–189", status_ja: "閉鎖 · 第188–189期", note_en: "0 survivors from published cribs alone.", note_ja: "公開既知24字のみで生存0件。" },
+              { range: "p = 21–22", zone: "zone2", status_en: "Closed · P216", status_ja: "閉鎖 · 第216期", note_en: "157,453 survivor rows English-gated. K4 best −3.725 vs 3 shuffled controls (−3.529 to −3.772); 12/12 planted recovered (−2.25 to −2.72).", note_ja: "157,453行を英文判定。K4最高 −3.725 / 対照3本 −3.53〜−3.77 / 仕込み12本 −2.25〜−2.72。" },
+              { range: "p = 23–24", zone: "zone2", status_en: "Closed · P217", status_ja: "閉鎖 · 第217期", note_en: "43.6M+ rows gated in-search. K4 best −3.752 vs 3 controls (−3.597 to −3.637); 62/62 planted scored −2.16 to −2.97.", note_ja: "4,360万行超を探索内で英文判定。K4最高 −3.752 / 対照3本 −3.60〜−3.64 / 仕込み62本 −2.16〜−2.97。" },
+              { range: "p = 25–26", zone: "zone3", status_en: "Zone 3 · Open", status_ja: "領域3 · 未決", note_en: "Underdetermined: cribs + English trigram gate lose separation power.", note_ja: "既知字と英文判定でも分離が難しい領域。" }
+            ]
+          },
+          {
+            label_en: "At least one width 9–10 (all orders)",
+            label_ja: "片側以上 幅9–10（全列順）",
+            periods: [
+              { range: "p = 1–12", zone: "zone1", status_en: "Closed · P218", status_ja: "閉鎖 · 第218期", note_en: "0 survivors across 1,560 slices (~12 CPU-hours). Random expectation E ≈ 0.012; 46/46 planted recovered; A/B enumeration & P188 cross-checked.", note_ja: "全1,560小口で0件（期待値≈0.012）。仕込み46/46回収、A/B両側列挙・第188期探索器と一致。" },
+              { range: "p = 13–24", zone: "open", status_en: "Open · Zone 2", status_ja: "未検証 · 領域2", note_en: "Unchecked. Requires in-search English pruning similar to Phase 217 at higher branching factor.", note_ja: "未実施。第217期と同様の探索内英文枝刈りが必要。" },
+              { range: "p = 25–26", zone: "zone3", status_en: "Zone 3 · Open", status_ja: "領域3 · 未決", note_en: "Underdetermined.", note_ja: "領域3（分離困難）。" }
+            ]
+          },
+          {
+            label_en: "Widths 5–14 (dictionary keywords)",
+            label_ja: "幅5–14（辞書鍵語）",
+            periods: [
+              { range: "p = 1–13", zone: "zone1", status_en: "Closed · P212-E1", status_ja: "閉鎖 · 第212期E1", note_en: "2,000 × 2,000 × 4 directions = 16M general dictionary pairs, 0 hits.", note_ja: "2,000×2,000×4＝1,600万組、0件。" },
+              { range: "p = 1–14", zone: "zone1", status_en: "Closed · P210-D", status_ja: "閉鎖 · 第210期D", note_en: "208 core × 15,000 dictionary = 24.96M pairs, 0 hits.", note_ja: "208核×15,000語＝2,496万組、0件。" },
+              { range: "p ≥ 15", zone: "open", status_en: "Open · Zone 2", status_ja: "未検証 · 領域2", note_en: "Unchecked for arbitrary wide dictionary keyword pairs.", note_ja: "広幅辞書ペアの長周期側は未検証。" }
+            ]
+          },
+          {
+            label_en: "Widths ≥11 (arbitrary orders)",
+            label_ja: "幅11以上（任意列順）",
+            periods: [
+              { range: "p = 1–26", zone: "open", status_en: "Open · Wall", status_ja: "未検証 · 組合せ壁", note_en: "Combinatorial explosion for exhaustive arbitrary column permutations.", note_ja: "全列順の総当たりには組合せ爆発の壁がある。" }
+            ]
+          }
+        ]
+      },
+      entries: [
+        { id: "P218", state: "closed1", zone: "Zone 1", family_en: "Double columnar trans (w=2–10, ≥1 side 9–10, arbitrary orders)", family_ja: "二重列転置（幅2–10・片側以上9–10・任意列順）", scope_en: "4 dir × 3 placements × 8 fixed STD/KA Vig/Beau modes, p=1–12", scope_ja: "4方向 × 3配置 × 8方式、周期1–12", evidence_en: "0 hits across 1,560 slices (E ≈ 0.012); 46/46 planted recovered", evidence_ja: "1,560小口で0件（期待値≈0.012）、仕込み46/46回収" },
+        { id: "P217", state: "closed2", zone: "Zone 2", family_en: "Double columnar trans (w=2–8, all orders) × long period p=23–24", family_ja: "二重列転置（幅2–8・全列順）× 長周期23–24", scope_en: "4 dir × 3 placements × 8 modes, p=23–24, in-search English trigram gate", scope_ja: "4方向 × 3配置 × 8方式、周期23–24（探索内英文判定）", evidence_en: "K4 best −3.752 vs 3 controls (−3.60..−3.64); 62/62 planted (−2.16..−2.97)", evidence_ja: "K4 −3.752 / 対照 −3.60〜−3.64 / 仕込み62本 −2.16〜−2.97" },
+        { id: "P216", state: "closed2", zone: "Zone 2", family_en: "Double columnar trans (w=2–8, all orders) × long period p=21–22", family_ja: "二重列転置（幅2–8・全列順）× 長周期21–22", scope_en: "157,453 survivor rows English-gated (4 dir × 3 placements × 8 modes)", scope_ja: "157,453行を英文判定（4方向 × 3配置 × 8方式）", evidence_en: "K4 best −3.725 vs 3 controls (−3.53..−3.77); 12/12 planted", evidence_ja: "K4 −3.725 / 対照 −3.53〜−3.77 / 仕込み12/12回収" },
+        { id: "P215", state: "closed1", zone: "Zone 1", family_en: "Sanborn K1–K3 plaintext & draft running keys × K3 grid / col trans", family_ja: "Sanborn K1–K3平文・下書き走る鍵 × K3格子回転／列転置", scope_en: "34 sources (fwd/rev), 391k (97) / 379k (93) trans, 1 arbitrary 26! side (~1.9×10¹¹ each)", scope_ja: "鍵文34本正逆、転置39.1万/37.9万、片側任意26!表（各約1.9×10¹¹組）", evidence_en: "0 hits (97 & 93); planted 16/16 (97) & 6/6 (93) recovered", evidence_ja: "97字・93字とも0件。仕込み16/16・6/6回収" },
+        { id: "P214", state: "closed2", zone: "Zone 1/2", family_en: "K4 93-char body (3×31 rows): single w=2–12, double w=2–8, w=31, K3 rot", family_ja: "K4本体93字（3行×31列）：単段幅2–12、二重幅2–8、幅31、K3回転", scope_en: "Single p=1–26, double p=1–20, width-31 (I:p≤18, F:p≤6), K3 rot p=1–26", scope_ja: "単段p≤26、二重p≤20、幅31（I:p≤18, F:p≤6）、K3回転p≤26", evidence_en: "Matches shuffled 93-char controls; K3 rot best −3.752 vs planted min −2.90", evidence_ja: "並べ替え対照と同水準。K3回転 −3.752 / 仕込み最低 −2.90" },
+        { id: "P213", state: "closed2", zone: "Zone 2", family_en: "K3-style grid rotations (1–3 stages) × fixed tableau p=21–26", family_ja: "K3型格子回転（1–3段）× 固定表 長周期21–26", scope_en: "298,736 unique routes (1–2 stg w=2–48, 3 stg w=2–14), 4,522 rows gated", scope_ja: "重複除外298,736経路（1–2段 幅2–48、3段 幅2–14）、4,522件英文判定", evidence_en: "K4 −3.765 vs 4 controls (−3.61..−3.92); 8/8 planted #1; 4,000-route Python audit", evidence_ja: "K4 −3.765 / 対照 −3.61〜−3.92 / 仕込み8/8で1位。Python検算漏れ0" },
+        { id: "P212", state: "closed1", zone: "Zone 1", family_en: "Triple matrix trans, 98-char 1-drop, base-26 carry/Z₆₇₆, warmed Chaocipher/Wheatstone, AMSCO w=2–8", family_ja: "三重行列・98字1脱落・26進繰上り/Z₆₇₆・暖機後Chaocipher/Wheatstone・AMSCO幅2–8", scope_en: "910M 1-drop configs, 16M dict double col (w=5–14, p≤13), AMSCO S₈ (p≤23)", scope_ja: "98字1脱落9.1億構成、辞書二重列1,600万(p≤13)、AMSCO S₈(p≤23)ほか", evidence_en: "0 hits across all 5 families; 13/13 planted recovered", evidence_ja: "全5系統0件、仕込み13/13回収" },
+        { id: "P211", state: "closed1", zone: "Zone 1", family_en: "Friedman key-alphabet boxes, Wichmann-Hill PRNG, SOE poem cipher", family_ja: "Friedman鍵アルファベット箱・Wichmann-Hill乱数・SOE詩暗号", scope_en: "73,133 words × 2 bases × 5 repeats; WH seeds 0..2²⁴−1 (~100M); 5,426 SOE routes", scope_ja: "73,133語×2基×5回、WH種0..2²⁴−1（約1億）、SOE詩暗号5,426経路", evidence_en: "Friedman 8/24 (ctrl 8–9/24); WH 10/24 (E≈0.8); Rondeau (290 exp) cross-checked", evidence_ja: "Friedman 8/24 / WH 10/24（期待値≈0.8）/ 外部Rondeau(290実験)照合" },
+        { id: "P210", state: "closed1", zone: "Zone 1/2", family_en: "All-delay fractionation, 3-stage non-commuting SPN, L=7–18 recurrences, 2/3-digit VIC, raw Morse", family_ja: "全遅延分断・3段非可換SPN・L=7–18漸化式・2/3桁VIC・生モールス", scope_en: "3.81B fractionation MITM, 15.23B QIV recurrence MITM, 24.96M dict double col, 1M 6-digit VIC seeds", scope_ja: "遅延分断38.1億MITM、QIV漸化式152.3億MITM、辞書二重列2,496万、6桁VIC全100万種", evidence_en: "0 hits (unknown-English RK matches controls); 23/23 planted recovered", evidence_ja: "0件（未知英文RKは対照と同水準）、仕込み23/23回収" },
+        { id: "CORE-POLY", state: "closed1", zone: "Zone 1", family_en: "Vigenère / Beaufort / Variant & Quagmire I–IV", family_ja: "Vigenère / Beaufort / Variant・Quagmire I–IV", scope_en: "STD/KA/61k dict, p=1–49+; arbitrary 26!×26! theorem rules out 18 periods p=1–25; QIV p=8/13 482.6B pairs", scope_ja: "STD/KA/61k辞書、p=1–49+。任意26!×26!周期定理で18周期が不能。QIV p=8/13 計4,826億組", evidence_en: "No reproducible solution", evidence_ja: "再現可能な解なし" },
+        { id: "CORE-AK", state: "closed1", zone: "Zone 1", family_en: "PT/CT autokey, linear/affine recurrences, LFSR, LCG", family_ja: "PT/CTオートキー・線形/アフィン漸化式・LFSR・LCG", scope_en: "Lag L=1–768 fwd/rev; all deg 1–5 Z₂₆ LFSR (deg 5: 141.2T states); 2.29M LCGs (M=26–101)", scope_ja: "遅れL=1–768正逆、1–5次Z₂₆ LFSR（5次全141.2兆状態）、15法LCG 229万", evidence_en: "0 hits", evidence_ja: "0件" },
+        { id: "CORE-HILL", state: "closed1", zone: "Zone 1", family_en: "Hill mod 26/27/29 (2×2, 3×3, 4×4) & Bean row-recovery", family_ja: "Hill法26/27/29（2×2・3×3・4×4）および行ごと復元攻撃", scope_en: "157,248 2×2, 1.63T GL₃(Z₂₆) 3×3, 4×4, 2-stage compositions, n=2–8 affine", scope_ja: "2×2全15.7万、3×3全1.63兆、4×4、二段合成、n=2–8アフィン行復元", evidence_en: "0 hits", evidence_ja: "0件" },
+        { id: "CORE-GROMARK", state: "closed1", zone: "Zone 1", family_en: "Gromark (base 5–26), Morse 7-stone perms, M-94 / Jefferson / Hebern 1–3 rotors", family_ja: "Gromark（底5–26）、モールス7石全順列、M-94 / Jefferson / Hebern 1–3ローター", scope_en: "538.7M+ Gromark, 28.12B 2-stage Gromark, 955M+ Morse perms, 172.3B Morse×dict MITM, 25.45M Hebern", scope_ja: "Gromark 5.38億種+、二段281.2億、モールス7石全順列、辞書MITM 1,723億、Hebern 2,545万", evidence_en: "0 hits", evidence_ja: "0件" },
+        { id: "OPEN-DC-W9-10", state: "open", zone: "Zone 2", family_en: "Double columnar trans w=9–10 × fixed tableaux p=13–24", family_ja: "二重列転置 幅9–10 × 固定表 周期13–24", scope_en: "Needs in-search English pruning at higher branching factor", scope_ja: "より高い分岐係数での探索内英文枝刈りが必要", evidence_en: "Open — unsearched", evidence_ja: "未検証" },
+        { id: "OPEN-NULLS", state: "open", zone: "Zone 2/3", family_en: "Multi-null / padding / masking letters inside transposition", family_ja: "複数ヌル文字・埋め字・マスキングを含む多段転置", scope_en: "≥2 nulls or position-dependent skips + double trans or keyed tableaux", scope_ja: "2文字以上のヌル／位置依存スキップ＋二重転置・カスタム表", evidence_en: "Open — only single-drop variants largely closed", evidence_ja: "未検証（1文字脱落周辺のみ主に閉鎖）" },
+        { id: "OPEN-TWISTS", state: "open", zone: "Zone 2/3", family_en: "Arbitrary 26! alphabets + wide transposition or manual twists", family_ja: "任意26!アルファベット＋広幅転置・手作業の独自ひねり", scope_en: "Unusual hand-worked procedures not captured by fixed STD/KA tableaux", scope_ja: "固定STD/KA表に収まらない手作業独自の操作", evidence_en: "Seeking ideas & primary Sanborn/Scheidt quotes", evidence_ja: "方式アイデア・Sanborn/Scheidt一次資料を募集中" }
+      ]
+    };
+
+    const I18N = {
+      en: {
+        eyebrow: "Empirical Negative Map · Updated 2026-12-19",
+        title: "What we have rigorously ruled out on Kryptos K4 — and what remains open.",
+        lead: "Instead of speculating on unverified plaintexts, we maintain a falsifiable map of cipher spaces tested against the 24 publicly confirmed crib letters only. Every closed region is backed by planted-control recovery, shuffled-ciphertext controls (for Zone 2), and independent cross-checks.",
+        stats: [
+          ["97 / 24", "Ciphertext length / confirmed cribs"],
+          ["218", "Documented search phases"],
+          ["w=2–10", "Double columnar closed (p≤12; w≤8 to p≤24)"],
+          ["0 hits", "Reproducible solutions so far"]
+        ],
+        matrixH: "Double Columnar Transposition × Period Matrix",
+        lZ1: "Zone 1 — Closed by cribs alone (E ≪ 1)",
+        lZ2: "Zone 2 — Closed via English trigram gate",
+        lOpen: "Open — Unchecked / seeking ideas",
+        lZ3: "Zone 3 — Underdetermined",
+        ledgerH: "Search Ledger & Open Frontiers",
+        ledgerDesc: "Filter by status or search across cipher families, parameters, and control results. Download the full machine-readable dataset as JSON or CSV in the header.",
+        chips: { all: "All", closed1: "Closed (Zone 1)", closed2: "Closed (Zone 2)", open: "Open / Help Wanted" },
+        searchPh: "Search family, scope, phase…",
+        thId: "Phase / ID", thFamily: "Cipher Family", thScope: "Tested Scope", thStatus: "Zone / Status", thEvidence: "Evidence & Controls",
+        methodH: "Verification Standard",
+        methodDesc: "A negative result is only useful if a true cipher inside that space would definitely have been caught.",
+        methodCards: [
+          ["1. Planted Controls", "Before trusting a zero result, we encrypt held-out English texts inside the target cipher family and confirm our solver recovers them (e.g., 46/46 in P218, 62/62 in P217)."],
+          ["2. Shuffled Controls", "Whenever cribs alone leave survivors (Zone 2), we run the exact same English trigram gate on randomly shuffled K4 ciphertexts to verify K4 scores inside the noise band."],
+          ["3. Independent Audits", "Key C++ searchers are cross-checked against independent Python enumerators and alternative traversal orders (e.g., A/B double-columnar enumeration & P188 compatibility)."]
+        ],
+        helpH: "Call for Leads",
+        helpDesc: "We are actively looking for collaborators, negative results, and primary-source leads to shrink the remaining open space.",
+        helpCards: [
+          ["Manual Twists & Nulls", "Historically plausible hand-worked cipher variations (especially ≥2 nulls, padding, or custom grid rules) that evade fixed-tableau searches."],
+          ["Primary Quotes", "Lesser-known interviews, letters, or archival notes from Jim Sanborn or Edward Scheidt that constrain masking or transposition order."],
+          ["Pruning for Zone 2", "Faster scoring or branch-and-bound ideas for double columnar transposition at widths 9–10, periods 13–24, where naive enumeration blows up."]
+        ],
+        footerLeft: "Kryptos K4 Negative Map · Open negative-results archive (MIT License).",
+        footerRight: "Using only publicly confirmed cribs: EASTNORTHEAST (21–33) & BERLINCLOCK (63–73)."
+      },
+      ja: {
+        eyebrow: "検証済み「負の地図」· 2026-12-19 更新",
+        title: "Kryptos K4 で厳密に閉じた領域と、まだ開いている領域。",
+        lead: "未検証の平文推測に頼るのではなく、公開された既知24文字のみを条件に、どの暗号空間をどこまで否定できたかを反証可能な形で公開しています。閉鎖済みの各領域は、仕込み回収・並べ替え対照（領域2）・独立検算で確認済みです。",
+        stats: [
+          ["97 / 24", "暗号文長 / 公開既知文字"],
+          ["218", "記録済みの検証フェーズ"],
+          ["幅2–10", "二重列転置を閉鎖（p≤12、幅≤8はp≤24）"],
+          ["0件", "再現可能な解"]
+        ],
+        matrixH: "二重列転置 × 周期 マトリクス",
+        lZ1: "領域1 — 既知24字のみで閉鎖（E ≪ 1）",
+        lZ2: "領域2 — 英文トリグラム判定で閉鎖",
+        lOpen: "未検証 — 情報募集中",
+        lZ3: "領域3 — 分離困難（未決）",
+        ledgerH: "検証台帳と未検証フロンティア",
+        ledgerDesc: "状態フィルタやキーワード検索で方式族・範囲・検算結果を確認できます。機械可読なJSON / CSVは右上のリンクから取得できます。",
+        chips: { all: "すべて", closed1: "閉鎖（領域1）", closed2: "閉鎖（領域2）", open: "未検証・情報募集" },
+        searchPh: "方式・範囲・フェーズを検索…",
+        thId: "期 / ID", thFamily: "方式族", thScope: "検証範囲", thStatus: "領域 / 状態", thEvidence: "根拠・対照検算",
+        methodH: "検証基準",
+        methodDesc: "「もしその範囲に本物の暗号があったら確実に捕まえられていた」ことを示せて初めて、0件は武器になります。",
+        methodCards: [
+          ["1. 仕込み回収（検出力）", "0件を信じる前に、別枠の英文を同じ方式で暗号化し、探索器が確実に回収できることを確認（例：第218期 46/46、第217期 62/62）。"],
+          ["2. 並べ替え対照", "既知字だけでは生存が残る領域2では、K4を無作為に並べ替えた暗号文にも同じ英文判定をかけ、K4がノイズ帯にあるか確認します。"],
+          ["3. 独立検算", "高速なC++探索器は、別実装のPython全数検算や逆方向列挙（A/B一致、第188期との件数一致など）で漏れゼロを確認します。"]
+        ],
+        helpH: "募集している情報",
+        helpDesc: "残りの未検証領域を削るため、見落とし・負の結果・一次資料の情報を募集しています。",
+        helpCards: [
+          ["手作業のひねり・ヌル", "固定表＋純転置から外れる、手作業で現実的な変種（特に2文字以上のヌル／埋め字、独自グリッド規則など）。"],
+          ["一次資料・発言", "Jim Sanborn / Edward Scheidt による、マスキングや転置順を絞り込める未確認のインタビュー・書簡・記録。"],
+          ["領域2の高速化案", "二重列転置の幅9–10・周期13–24など、素朴な列挙では爆発する領域での枝刈り・採点アイデア。"]
+        ],
+        footerLeft: "Kryptos K4 Negative Map · 検証済み負の結果アーカイブ（MIT License）。",
+        footerRight: "公開既知24文字のみ使用：EASTNORTHEAST (21–33) / BERLINCLOCK (63–73)。"
+      }
+    };
+
+    let lang = new URLSearchParams(location.search).get("lang") === "ja" ? "ja" : "en";
+    let filter = "all";
+    let selectedCell = [0, 2];
+
+    function setText(id, text) { document.getElementById(id).textContent = text; }
+
+    function render() {
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("btn-ja").classList.toggle("active", lang === "ja");
+
+      setText("t-eyebrow", t.eyebrow);
+      setText("t-title", t.title);
+      setText("t-lead", t.lead);
+      setText("t-matrix-h", t.matrixH);
+      setText("t-matrix-desc", DATA.matrix["desc_" + lang]);
+      setText("l-z1", t.lZ1);
+      setText("l-z2", t.lZ2);
+      setText("l-open", t.lOpen);
+      setText("l-z3", t.lZ3);
+      setText("t-ledger-h", t.ledgerH);
+      setText("t-ledger-desc", t.ledgerDesc);
+      document.getElementById("search-input").placeholder = t.searchPh;
+      setText("th-id", t.thId);
+      setText("th-family", t.thFamily);
+      setText("th-scope", t.thScope);
+      setText("th-status", t.thStatus);
+      setText("th-evidence", t.thEvidence);
+      setText("t-method-h", t.methodH);
+      setText("t-method-desc", t.methodDesc);
+      setText("t-help-h", t.helpH);
+      setText("t-help-desc", t.helpDesc);
+      setText("t-footer-left", t.footerLeft);
+      setText("t-footer-right", t.footerRight);
+
+      document.getElementById("stats-grid").innerHTML = t.stats.map(
+        ([v, l]) => `<div class="stat"><div class="stat-val">${v}</div><div class="stat-lbl">${l}</div></div>`
+      ).join("");
+
+      const matrixEl = document.getElementById("matrix");
+      matrixEl.innerHTML = "";
+      DATA.matrix.rows.forEach((row, ri) => {
+        const rowEl = document.createElement("div");
+        rowEl.className = "matrix-row";
+        const label = document.createElement("div");
+        label.className = "matrix-label";
+        label.textContent = row["label_" + lang];
+        const cells = document.createElement("div");
+        cells.className = "matrix-cells";
+        row.periods.forEach((p, ci) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `cell ${p.zone}` + (selectedCell[0] === ri && selectedCell[1] === ci ? " selected" : "");
+          btn.innerHTML = `<div class="cell-p">${p.range}</div><div class="cell-meta">${p["status_" + lang]}</div>`;
+          btn.onclick = () => { selectedCell = [ri, ci]; renderMatrixDetail(); renderMatrixSelection(); };
+          cells.appendChild(btn);
+        });
+        rowEl.appendChild(label);
+        rowEl.appendChild(cells);
+        matrixEl.appendChild(rowEl);
+      });
+      renderMatrixDetail();
+
+      const chipsEl = document.getElementById("filter-chips");
+      chipsEl.innerHTML = "";
+      Object.entries(t.chips).forEach(([key, label]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip" + (filter === key ? " active" : "");
+        b.textContent = label;
+        b.onclick = () => { filter = key; render(); };
+        chipsEl.appendChild(b);
+      });
+
+      renderLedger();
+
+      document.getElementById("method-cards").innerHTML = t.methodCards.map(
+        ([h, p]) => `<div class="card"><h3>${h}</h3><p>${p}</p></div>`
+      ).join("");
+      document.getElementById("help-cards").innerHTML = t.helpCards.map(
+        ([h, p]) => `<div class="card"><h3>${h}</h3><p>${p}</p></div>`
+      ).join("");
+    }
+
+    function renderMatrixSelection() {
+      const rows = document.querySelectorAll(".matrix-row");
+      rows.forEach((r, ri) => {
+        r.querySelectorAll(".cell").forEach((c, ci) => {
+          c.classList.toggle("selected", selectedCell[0] === ri && selectedCell[1] === ci);
+        });
+      });
+    }
+
+    function renderMatrixDetail() {
+      const [ri, ci] = selectedCell;
+      const row = DATA.matrix.rows[ri];
+      const cell = row.periods[ci];
+      document.getElementById("matrix-detail").innerHTML =
+        `<strong>${row["label_" + lang]} · ${cell.range}</strong> — ${cell["status_" + lang]}<br>${cell["note_" + lang]}`;
+    }
+
+    function renderLedger() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const body = document.getElementById("ledger-body");
+      const rows = DATA.entries.filter(e => {
+        if (filter !== "all" && e.state !== filter) return false;
+        if (!q) return true;
+        return [e.id, e.family_en, e.family_ja, e.scope_en, e.scope_ja, e.evidence_en, e.evidence_ja, e.zone]
+          .join(" ").toLowerCase().includes(q);
+      });
+      body.innerHTML = rows.map(e => {
+        const pillCls = e.state === "closed1" ? "pill-closed-1" : (e.state === "closed2" ? "pill-closed-2" : "pill-open");
+        const statusText = e.state === "open" ? (lang === "ja" ? "未検証" : "Open") : (lang === "ja" ? "閉鎖" : "Closed");
+        return `<tr>
+          <td><span class="id-tag">${e.id}</span></td>
+          <td>${e["family_" + lang]}</td>
+          <td>${e["scope_" + lang]}</td>
+          <td><span class="pill ${pillCls}">${e.zone} · ${statusText}</span></td>
+          <td>${e["evidence_" + lang]}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    document.getElementById("btn-en").onclick = () => { lang = "en"; render(); };
+    document.getElementById("btn-ja").onclick = () => { lang = "ja"; render(); };
+    document.getElementById("search-input").oninput = renderLedger;
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+{
+  "meta": {
+    "title": "Kryptos K4 Negative Map",
+    "version": "2026-12-19",
+    "status": "unsolved",
+    "ciphertext_97": "OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR",
+    "body_93": "UOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR",
+    "cribs_0based_97": [
+      { "text": "EASTNORTHEAST", "start": 21, "end": 33, "length": 13 },
+      { "text": "BERLINCLOCK", "start": 63, "end": 73, "length": 11 }
+    ],
+    "note_en": "Using only the 24 publicly confirmed crib letters. 'Closed' means zero reproducible solutions in the stated scope, verified with planted controls and (for Zone 2) shuffled-ciphertext controls.",
+    "note_ja": "公開済みの既知24文字のみを使用。『閉鎖』は明記された範囲内で再現可能な解が0件であることを意味し、仕込み回収および（領域2では）並べ替え対照で検算済み。"
+  },
+  "double_columnar_matrix": {
+    "description_en": "Double columnar transposition (4 directions: FF/FI/IF/II × 3 placements: in/mid/out) × fixed STD/KA tableaux (Vigenère/Beaufort, 8 modes), 97-char K4.",
+    "description_ja": "二重列転置（4方向：FF/FI/IF/II × 3配置：in/mid/out）× 固定 STD/KA 表（Vigenère/Beaufort の8方式）、97字 K4。",
+    "rows": [
+      {
+        "label_en": "Both widths 2–8 (all orders)",
+        "label_ja": "両段 幅2–8（全列順）",
+        "periods": [
+          { "range": "1–20", "zone": "zone1", "status": "closed", "phase": "P188–189", "note_en": "0 survivors (cribs alone)", "note_ja": "生存0件（既知字のみ）" },
+          { "range": "21–22", "zone": "zone2", "status": "closed", "phase": "P216", "note_en": "157,453 rows gated; K4 max −3.725 vs ctrl −3.529..−3.772, planted −2.25..−2.72", "note_ja": "157,453行を英文判定：K4 −3.725 / 対照 −3.53〜−3.77 / 仕込み −2.25〜−2.72" },
+          { "range": "23–24", "zone": "zone2", "status": "closed", "phase": "P217", "note_en": "43.6M+ rows gated in-search; K4 max −3.752 vs ctrl −3.597..−3.637, planted 62/62 −2.16..−2.97", "note_ja": "4,360万行超を探索内判定：K4 −3.752 / 対照 −3.60〜−3.64 / 仕込み62本 −2.16〜−2.97" },
+          { "range": "25–26", "zone": "zone3", "status": "open", "phase": "—", "note_en": "Underdetermined (cribs + trigram gate lose power)", "note_ja": "領域3（既知字と英文判定でも分離困難）" }
+        ]
+      },
+      {
+        "label_en": "At least one width 9–10 (all orders)",
+        "label_ja": "片側以上 幅9–10（全列順）",
+        "periods": [
+          { "range": "1–12", "zone": "zone1", "status": "closed", "phase": "P218", "note_en": "0 survivors across 1,560 slices (E ≈ 0.012); 46/46 planted recovered", "note_ja": "全1,560小口で0件（期待値≈0.012）、仕込み46/46回収" },
+          { "range": "13–24", "zone": "zone2", "status": "open", "phase": "—", "note_en": "Open — requires English-gated in-search pruning", "note_ja": "未検証（英文ゲート内蔵探索が必要）" },
+          { "range": "25–26", "zone": "zone3", "status": "open", "phase": "—", "note_en": "Underdetermined", "note_ja": "未検証（領域3）" }
+        ]
+      },
+      {
+        "label_en": "Widths 5–14 (dictionary keywords)",
+        "label_ja": "幅5–14（辞書鍵語）",
+        "periods": [
+          { "range": "1–13", "zone": "zone1", "status": "closed", "phase": "P212-E1", "note_en": "2,000×2,000×4 = 16M general dict pairs, 0 hits", "note_ja": "2,000×2,000×4＝1,600万組、0件" },
+          { "range": "1–14", "zone": "zone1", "status": "closed", "phase": "P210-D", "note_en": "208 core × 15,000 dict = 24.96M pairs, 0 hits", "note_ja": "208核×15,000語＝2,496万組、0件" },
+          { "range": "15+", "zone": "zone2", "status": "open", "phase": "—", "note_en": "Open for arbitrary wide dictionary pairs", "note_ja": "未検証" }
+        ]
+      },
+      {
+        "label_en": "Widths ≥11 (arbitrary orders)",
+        "label_ja": "幅11以上（任意列順）",
+        "periods": [
+          { "range": "1–26", "zone": "open", "status": "open", "phase": "—", "note_en": "Open — combinatorial wall for exhaustive arbitrary orders", "note_ja": "未検証（全列順の組合せ爆発）" }
+        ]
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "P218",
+      "category": "Transposition + Periodic",
+      "category_ja": "転置＋周期鍵",
+      "family_en": "Double columnar transposition (w=2–10, at least one side 9–10, arbitrary orders)",
+      "family_ja": "二重列転置（幅2–10・片側以上9–10・任意列順）",
+      "scope_en": "4 dir (FF/FI/IF/II) × 3 placements (in/mid/out) × 8 fixed STD/KA Vig/Beau modes, p=1–12",
+      "scope_ja": "4方向 × 3配置 × STD/KA Vig/Beau 8方式、周期1–12",
+      "zone": "Zone 1",
+      "status": "Closed",
+      "evidence_en": "0 survivors across 1,560 slices (random E ≈ 0.012); 46/46 planted recovered; A/B & P188 cross-checked",
+      "evidence_ja": "1,560小口で0件（期待値≈0.012）。仕込み46/46回収、A/B両側列挙・第188期探索器と一致"
+    },
+    {
+      "id": "P217",
+      "category": "Transposition + Periodic",
+      "category_ja": "転置＋周期鍵",
+      "family_en": "Double columnar transposition (w=2–8, all orders) × long period p=23–24",
+      "family_ja": "二重列転置（幅2–8・全列順）× 長周期23–24",
+      "zone": "Zone 2",
+      "status": "Closed",
+      "scope_en": "4 dir × 3 placements × 8 fixed STD/KA Vig/Beau modes, p=23–24, in-search English trigram gate",
+      "scope_ja": "4方向 × 3配置 × 8方式、周期23–24（探索内英文トリグラム判定）",
+      "evidence_en": "K4 best −3.752 vs 3 shuffled controls (−3.597..−3.637); 62/62 planted −2.16..−2.97; 0 undetermined passed stage 2",
+      "evidence_ja": "K4最高 −3.752 / 対照3本 −3.60〜−3.64 / 仕込み62本 −2.16〜−2.97。未決群も第2段通過0件"
+    },
+    {
+      "id": "P216",
+      "category": "Transposition + Periodic",
+      "category_ja": "転置＋周期鍵",
+      "family_en": "Double columnar transposition (w=2–8, all orders) × long period p=21–22",
+      "family_ja": "二重列転置（幅2–8・全列順）× 長周期21–22",
+      "zone": "Zone 2",
+      "status": "Closed",
+      "scope_en": "4 dir × 3 placements × 8 fixed STD/KA Vig/Beau modes, p=21–22, 157,453 survivor rows gated",
+      "scope_ja": "4方向 × 3配置 × 8方式、周期21–22（157,453行を英文判定）",
+      "evidence_en": "K4 best −3.725 vs 3 controls (−3.529..−3.772); 12/12 planted −2.25..−2.72",
+      "evidence_ja": "K4最高 −3.725 / 対照3本 −3.53〜−3.77 / 仕込み12本 −2.25〜−2.72"
+    },
+    {
+      "id": "P215",
+      "category": "Running Key + Transposition",
+      "category_ja": "走る鍵＋転置",
+      "family_en": "Sanborn K1–K3 plaintext & auction drafts running key × K3 grid / col trans (w≤8)",
+      "family_ja": "Sanborn自身のK1–K3平文・下書き走る鍵 × K3格子回転／列転置（幅≤8）",
+      "zone": "Zone 1",
+      "status": "Closed",
+      "scope_en": "34 sources (fwd/rev), 391,122 transpositions (97) & 379,277 (93), one arbitrary 26! alphabet side, ~1.9×10¹¹ combos each",
+      "scope_ja": "鍵文34本（正逆）、転置391,122通り(97字)/379,277通り(93字)、片側任意26!表、各約1.9×10¹¹組",
+      "evidence_en": "0 hits on both 97-char K4 and 93-char body; 2 controls = 0; planted 16/16 (97) & 6/6 (93) recovered",
+      "evidence_ja": "97字・93字とも0件。対照0件。仕込み16/16(97字)・6/6(93字)回収"
+    },
+    {
+      "id": "P214",
+      "category": "93-char Body Variants",
+      "category_ja": "93字本体（OBKR外）",
+      "family_en": "K4 93-char body (3×31 rows): single col w=2–12, double col w=2–8, width-31 (31!), K3 rotations",
+      "family_ja": "K4本体93字（3行×31列）：単段幅2–12、二重幅2–8、幅31全列順、K3回転1–3段",
+      "zone": "Zone 1/2",
+      "status": "Closed",
+      "scope_en": "Single p=1–26, double p=1–20, width-31 (I: p≤18, F: p≤6), K3 rot 1–3 stages p=1–26 (English gated)",
+      "scope_ja": "単段p=1–26、二重p=1–20、幅31（I:p≤18, F:p≤6）、K3回転1–3段 p=1–26（英文判定）",
+      "evidence_en": "Indistinguishable from shuffled 93-char controls; K3 rot best −3.752 vs planted min −2.90; all plants recovered",
+      "evidence_ja": "並べ替え対照と同水準。K3回転最高 −3.752 / 仕込み最低 −2.90。全仕込み回収"
+    },
+    {
+      "id": "P213",
+      "category": "Transposition + Periodic",
+      "category_ja": "転置＋周期鍵",
+      "family_en": "K3-style grid rotations (1–3 stages) × fixed tableau long periods p=21–26",
+      "family_ja": "K3型格子回転（1–3段）× 固定表 長周期21–26",
+      "zone": "Zone 2",
+      "status": "Closed",
+      "scope_en": "298,736 unique routes (1–2 stages w=2–48, 3 stages w=2–14), 4,522 survivors English-gated",
+      "scope_ja": "重複除外298,736経路（1–2段 幅2–48、3段 幅2–14）、生存4,522件を英文判定",
+      "evidence_en": "K4 best −3.765 vs 4 controls (−3.61..−3.92); 8/8 planted rank #1 (−2.39..−2.99); 4,000-route Python audit 0 misses",
+      "evidence_ja": "K4最高 −3.765 / 対照4本 −3.61〜−3.92 / 仕込み8/8で1位。Python4,000経路検算で漏れ0"
+    },
+    {
+      "id": "P212",
+      "category": "Special / Cold-War Ciphers",
+      "category_ja": "特殊転置・冷戦暗号・暖機状態",
+      "family_en": "Triple matrix trans, 98-char 1-drop, base-26 carry mult/Z₆₇₆, warmed Chaocipher/Wheatstone, AMSCO w=2–8",
+      "family_ja": "三重行列・98字1脱落・26進繰上り/Z₆₇₆・K1–K3暖機後Chaocipher/Wheatstone・AMSCO幅2–8",
+      "zone": "Zone 1",
+      "status": "Closed",
+      "scope_en": "216k+238k triple trans (p≤14), 910M 1-drop configs, 16M general wide dict double col (w=5–14, p≤13), AMSCO S₈ (p≤23)",
+      "scope_ja": "三重転置(p≤14)、98字1脱落9.1億構成、一般辞書二重列転置1,600万(p≤13)、AMSCO S₈(p≤23)ほか",
+      "evidence_en": "0 hits across all 5 families; 13/13 planted recovered; independent Python cross-check",
+      "evidence_ja": "全5系統0件。仕込み13/13回収、独立Python検算済み"
+    },
+    {
+      "id": "P211",
+      "category": "Manual / RNG / External Cross-check",
+      "category_ja": "手作業方式・乱数・外部照合",
+      "family_en": "Friedman key-alphabet boxes, Wichmann-Hill PRNG (2²⁴ seeds), SOE poem cipher; Rondeau (290 exp) audit",
+      "family_ja": "Friedman鍵アルファベット箱、Wichmann-Hill乱数（2²⁴種）、SOE詩暗号、外部Rondeau(290実験)照合",
+      "zone": "Zone 1",
+      "status": "Closed",
+      "scope_en": "73,133 words × 2 bases × 5 repeats; WH seeds 0..2²⁴−1 × 6 modes (~100M); 5,426 SOE poem routes",
+      "scope_ja": "73,133語×2基×5回数、WH種0..2²⁴−1×6方式(約1億)、SOE詩暗号5,426経路",
+      "evidence_en": "Friedman max 8/24 (ctrl 8–9/24); WH max 10/24 (E≈0.8); SOE min p=24/25 (ctrl 23–26); planted recovered",
+      "evidence_ja": "Friedman 8/24（対照8–9/24）、WH 10/24（期待値≈0.8）、SOE最短周期24/25（対照23–26）"
+    },
+    {
+      "id": "P210",
+      "category": "Fractionation / SPN / Recurrence",
+      "category_ja": "分断・多段SPN・高次漸化式",
+      "family_en": "All-delay fractionation, 3-stage non-commuting tableau SPN, L=7–18 mod-26 recurrences, 2/3-digit VIC, raw Morse",
+      "family_ja": "全遅延分断・3段非可換SPN・L=7–18漸化式・全範囲2/3桁VIC・生モールス・3表QIV",
+      "zone": "Zone 1/2",
+      "status": "Closed",
+      "scope_en": "3.81B MITM bifid/trifid delays, 15.23B QIV recurrence MITM, 24.96M wide dict double col, 1M 6-digit VIC seeds",
+      "scope_ja": "遅延分断38.1億MITM、QIV漸化式152.3億MITM、辞書二重列2,496万、6桁VIC全100万種ほか",
+      "evidence_en": "0 hits (or indistinguishable from shuffled controls for open English RK); 23/23 planted recovered",
+      "evidence_ja": "全件0（未知英文RKは対照と同水準）。仕込み23/23回収"
+    },
+    {
+      "id": "CORE-POLY",
+      "category": "Polyalphabetic / Substitution",
+      "category_ja": "多表式・換字",
+      "family_en": "Vigenère / Beaufort / Variant & Quagmire I–IV",
+      "family_ja": "Vigenère / Beaufort / Variant・Quagmire I–IV",
+      "zone": "Zone 1",
+      "status": "Closed",
+      "scope_en": "STD/KRYPTOS/61k dict alphabets, p=1–49+; arbitrary (26!×26!) Quagmire theorem eliminates 18 periods p=1–25; p=8/13 QIV 482.6B pairs",
+      "scope_ja": "STD/KRY/61k辞書、p=1–49+。任意26!×26!周期定理で18周期が数学的不能。QIV p=8/13 計4,826億組",
+      "evidence_en": "No reproducible solution; fixed-tableau periodic keys closed through p=24",
+      "evidence_ja": "再現解なし。固定表の周期鍵はp=24まで閉鎖"
+    },
+    {
+      "id": "CORE-AK",
+      "category": "Autokey / Feedback / LFSR",
+      "category_ja": "オートキー・フィードバック・漸化式",
+      "family_en": "PT/CT autokey, linear/affine recurrences, LFSR, LCG",
+      "family_ja": "PT/CTオートキー・線形/アフィン漸化式・LFSR・LCG",
+      "zone": "Zone 1",
+      "status": "Closed",
+      "scope_en": "Lag L=1–768 fwd/rev, K1–K3 carry-over; all degree 1–5 Z₂₆ LFSR (deg 5: 26¹⁰ = 141.2T states); 2.29M LCGs (M=26–101)",
+      "scope_ja": "遅れL=1–768正逆・K1–K3引継、1–5次Z₂₆ LFSR（5次全141.2兆状態）、15法LCG 229万",
+      "evidence_en": "0 hits",
+      "evidence_ja": "0件"
+    },
+    {
+      "id": "CORE-HILL",
+      "category": "Hill / Matrix",
+      "category_ja": "Hill・行列暗号",
+      "family_en": "Hill mod 26/27/29 (2×2, 3×3, 4×4) & Bean row-recovery",
+      "family_ja": "Hill法26/27/29（2×2・3×3・4×4）および行ごと復元攻撃",
+      "zone": "Zone 1",
+      "status": "Closed",
+      "scope_en": "All 157,248 2×2, all 1.63T GL₃(Z₂₆) 3×3, 4×4, 2-stage compositions, ×61k periodic/AK/Gromark/trans; n=2–8 affine",
+      "scope_ja": "2×2全15.7万、3×3全1.63兆、4×4、二段合成、n=2–8アフィン行復元",
+      "evidence_en": "0 hits",
+      "evidence_ja": "0件"
+    },
+    {
+      "id": "CORE-GROMARK",
+      "category": "Gromark / Running Keys / Machines",
+      "category_ja": "Gromark・走る鍵・機械式",
+      "family_en": "Gromark (base 5–26), Morse 7-stone permutations (955M+), M-94 / Jefferson / Hebern 1–3 rotors",
+      "family_ja": "Gromark（底5–26）、モールス7石全順列（9.55億+）、M-94 / Jefferson / Hebern 1–3ローター",
+      "zone": "Zone 1",
+      "status": "Closed",
+      "scope_en": "538.7M+ Gromark seeds, 28.12B two-stage Gromark; 7!=5,040 Morse stone perms; 172.3B Morse×dict MITM; 25.45M Hebern",
+      "scope_ja": "Gromark 5.38億種+、二段281.2億、モールス7石全順列×24物理モード、辞書MITM 1,723億、Hebern 2,545万",
+      "evidence_en": "0 hits",
+      "evidence_ja": "0件"
+    },
+    {
+      "id": "OPEN-DC-W9-10-P13",
+      "category": "Open Frontiers",
+      "category_ja": "未検証・情報募集",
+      "family_en": "Double columnar transposition w=9–10 × fixed tableaux p=13–24",
+      "family_ja": "二重列転置 幅9–10 × 固定表 周期13–24",
+      "zone": "Zone 2",
+      "status": "Open",
+      "scope_en": "Requires in-search English pruning similar to Phase 217 at higher branching factor",
+      "scope_ja": "第217期と同様の探索内英文枝刈りが必要（分岐がさらに大きい）",
+      "evidence_en": "Not yet run",
+      "evidence_ja": "未実施"
+    },
+    {
+      "id": "OPEN-NULLS",
+      "category": "Open Frontiers",
+      "category_ja": "未検証・情報募集",
+      "family_en": "Nulls / padding / masking letters inside multi-stage transposition",
+      "family_ja": "ヌル文字・埋め字・マスキングを含む多段転置",
+      "zone": "Zone 2/3",
+      "status": "Open",
+      "scope_en": "Especially ≥2 nulls or position-dependent skips combined with double columnar or arbitrary tableaux",
+      "scope_ja": "特に2文字以上のヌル／位置依存スキップと二重転置・任意表の組み合わせ",
+      "evidence_en": "Only single-drop/single-null variants largely closed",
+      "evidence_ja": "1文字脱落・単一ヌル周辺のみ主に検証済み"
+    },
+    {
+      "id": "OPEN-ARB-TAB",
+      "category": "Open Frontiers",
+      "category_ja": "未検証・情報募集",
+      "family_en": "Arbitrary 26! alphabets / keyed tableaux combined with wide transposition or custom twists",
+      "family_ja": "任意26!アルファベット・カスタム表 × 広幅転置や手作業の独自ひねり",
+      "zone": "Zone 2/3",
+      "status": "Open",
+      "scope_en": "Only fixed STD/KA tableaux or restricted single-side arbitrary tests are closed under transposition",
+      "scope_ja": "転置との組み合わせで閉じているのは主に固定STD/KA表または片側制約付き",
+      "evidence_en": "Seeking hand-worked cipher ideas and primary Sanborn/Scheidt quotes",
+      "evidence_ja": "手作業ならではの「ひねり」やSanborn/Scheidtの一次資料を募集中"
+    }
+  ]
+}
